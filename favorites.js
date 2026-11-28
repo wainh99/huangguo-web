@@ -1,6 +1,5 @@
 // 黄果解析 · 收藏（本地版：只存浏览器 localStorage，永不连云端）
-// 本地版：本机 localStorage 是唯一存储，不连云端；只有“从云端导入”会拉一次。
-// 导入用的同步码仍是固定码 HUANG2026（只用于那一次拉取）。
+// 本地版：本机 localStorage 是唯一存储，不连云端。
 // 收藏项形状与列表数据一致：{ vod_id, vod_name, vod_pic, vod_remarks, savedAt }
 (function () {
   var KEY = 'huangguo_favs_local_v1'; // 本地版专用键，与云端版互不干扰
@@ -120,25 +119,6 @@
     }
   }
 
-  // 本地版一次性导入：从云端拉一份收藏存到本机，之后不再同步
-  async function importFromCloud() {
-    try {
-      var r = await fetchTimeout(API_BASE + '/api/favs?code=' + encodeURIComponent(code()));
-      if (!r.ok) { setSyncStatus('导入失败：云端接口 ' + r.status); return false; }
-      var d = await r.json();
-      if (d.source !== 'favs') { setSyncStatus('导入失败：云端未返回收藏'); return false; }
-      var server = Array.isArray(d.list) ? d.list.filter(function (x) { return x && x.vod_id; }) : [];
-      save(server);
-      refreshAllFavButtons();
-      setSyncStatus('已从云端导入 ' + server.length + ' 部，仅保存在本浏览器');
-      document.dispatchEvent(new CustomEvent('favs-synced', { detail: { count: server.length } }));
-      return true;
-    } catch (e) {
-      setSyncStatus('导入失败：' + (e && e.message ? e.message : e));
-      return false;
-    }
-  }
-
   function refreshAllFavButtons() {
     document.querySelectorAll('.fav-btn[data-id]').forEach(function (b) {
       var faved = isFav(b.dataset.id);
@@ -214,6 +194,6 @@
     load: load, isFav: isFav, toggle: toggle, remove: remove, clearAll: clearAll,
     buttonHtml: buttonHtml, syncButtons: syncButtons, bindButtons: bindButtons,
     updateCounts: updateCounts, code: code,
-    pullFavs: pullFavs, pushFavs: pushFavs, refreshAllFavButtons: refreshAllFavButtons, importFromCloud: importFromCloud
+    pullFavs: pullFavs, pushFavs: pushFavs, refreshAllFavButtons: refreshAllFavButtons
   };
 })();

@@ -24,7 +24,7 @@
   <section class="hero compact">
     <div class="eyebrow">FAVORITES · 收藏</div>
     <h1>我的收藏</h1>
-    <p>收藏只保存在本浏览器，不上传云端；换设备或清除浏览器数据后会丢失。想带走云端的收藏，先点下面“从云端导入”。</p>
+    <p>收藏只保存在本浏览器，不上传云端；换设备或清除浏览器数据后会丢失。</p>
     <div class="sync-box">
       <span class="sync-status" data-sync-status>仅保存在本浏览器</span>
     </div>
@@ -33,7 +33,7 @@
   <section class="panel" id="sec-list">
     <div class="panel-head">
       <div><span class="section-label">SAVED · 已收藏</span><h2 id="heading">共 0 部</h2></div>
-      <div><button class="fav-clear" id="import-cloud" type="button">从云端导入收藏</button> <button class="fav-clear" id="clear-all" type="button">清空全部收藏</button></div>
+      <div><button class="fav-clear" id="clear-all" type="button">清空全部收藏</button></div>
     </div>
     <div id="status" class="status"></div>
     <section id="grid" class="grid"></section>
@@ -64,13 +64,6 @@ $('#clear-all').onclick = () => {
   if (!confirm('确定要清空全部收藏吗？本浏览器里的收藏会全部删除。')) return;
   window.Favs.clearAll();
   render();
-};
-$('#import-cloud').onclick = async () => {
-  const b = $('#import-cloud');
-  b.disabled = true; b.textContent = '正在导入…';
-  await window.Favs.importFromCloud();
-  render();
-  b.disabled = false; b.textContent = '从云端导入收藏';
 };
 document.addEventListener('favs-synced', render);
 render();
