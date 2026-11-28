@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>排行榜 · 黄果解析</title>
-<link rel="stylesheet" href="style.css?v=20261113b">
+<title>排行榜 · 黄果解析（本地版）</title>
+<link rel="stylesheet" href="style.css?v=20261123">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><a class="mark" href="index.html">黄</a><div><a class="home-link" href="index.html"><strong>黄果解析</strong></a><small>排行榜</small></div></div>
+  <div class="brand"><a class="mark" href="index.html">黄</a><div><a class="home-link" href="index.html"><strong>黄果解析 · 本地版</strong></a><small>排行榜</small></div></div>
   <nav class="top-nav">
     <a href="index.html">全部剧集</a>
     <a class="active" href="ranks.html">排行榜</a>
     <a href="topics.html">专辑专题</a>
     <a href="chigua.html">黄果吃瓜</a>
+    <a href="favorites.html">我的收藏<span class="fav-count" data-fav-count></span></a>
     <a href="api.html">接口</a>
     <a href="https://huangguoai.com" target="_blank" rel="noreferrer">官方站 ↗</a>
   </nav>
@@ -39,7 +40,8 @@
 
 <footer>内容来自公开站点，仅作技术演示。请遵守当地法律法规与版权规则。</footer>
 
-<script src="app.js?v=20261113b"></script>
+<script src="favorites.js?v=local20261128"></script>
+<script src="app.js?v=20261123"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const STATE = { rank: 'hot', page: 0, pages: 1, total: 0, loading: false };

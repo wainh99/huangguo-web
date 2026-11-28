@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的收藏 · 黄果解析（本地版）</title>
+<link rel="stylesheet" href="style.css?v=20261123">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">黄</span><div><strong>黄果解析 · 本地版</strong><small>我的收藏</small></div></div>
+  <nav class="top-nav">
+    <a href="index.html">全部剧集</a>
+    <a href="ranks.html">排行榜</a>
+    <a href="topics.html">专辑专题</a>
+    <a href="chigua.html">黄果吃瓜</a>
+    <a class="active" href="favorites.html">我的收藏<span class="fav-count" data-fav-count></span></a>
+    <a href="api.html">接口</a>
+    <a href="https://huangguoai.com" target="_blank" rel="noreferrer">官方站 ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero compact">
+    <div class="eyebrow">FAVORITES · 收藏</div>
+    <h1>我的收藏</h1>
+    <p>收藏只保存在本浏览器，不上传云端；换设备或清除浏览器数据后会丢失。想带走云端的收藏，先点下面“从云端导入”。</p>
+    <div class="sync-box">
+      <span class="sync-status" data-sync-status>仅保存在本浏览器</span>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-list">
+    <div class="panel-head">
+      <div><span class="section-label">SAVED · 已收藏</span><h2 id="heading">共 0 部</h2></div>
+      <div><button class="fav-clear" id="import-cloud" type="button">从云端导入收藏</button> <button class="fav-clear" id="clear-all" type="button">清空全部收藏</button></div>
+    </div>
+    <div id="status" class="status"></div>
+    <section id="grid" class="grid"></section>
+  </section>
+</main>
+
+<footer>内容来自公开站点，仅作技术演示。请遵守当地法律法规与版权规则。</footer>
+
+<script src="favorites.js?v=local20261128"></script>
+<script src="app.js?v=20261123"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+function render() {
+  const list = window.Favs.load();
+  const grid = $('#grid');
+  $('#heading').textContent = '共 ' + list.length + ' 部';
+  setStatus($('#status'), list.length ? '按收藏时间倒序排列，点击卡片进入播放页。' : '');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">还没有收藏，去 <a href="index.html">全部剧集</a> 点卡片右上角的 ☆ 收藏吧。</div>';
+    return;
+  }
+  grid.innerHTML = gridHtml(list, { noFilter: true }); // 自己收藏的不屏蔽
+  // 取消收藏后直接把卡片从本页移除
+  bindCards(grid, (id, faved) => { if (!faved) render(); });
+}
+$('#clear-all').onclick = () => {
+  if (!window.Favs.load().length) return;
+  if (!confirm('确定要清空全部收藏吗？本浏览器里的收藏会全部删除。')) return;
+  window.Favs.clearAll();
+  render();
+};
+$('#import-cloud').onclick = async () => {
+  const b = $('#import-cloud');
+  b.disabled = true; b.textContent = '正在导入…';
+  await window.Favs.importFromCloud();
+  render();
+  b.disabled = false; b.textContent = '从云端导入收藏';
+};
+document.addEventListener('favs-synced', render);
+render();
+</script>
+</body>
+</html>
